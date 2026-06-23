@@ -1,0 +1,720 @@
+/* Variaveis CSS e Reset */
+:root {
+    --color-primary: #2563eb;
+    --color-secondary: #64748b;
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-light: #64748b;
+    --border-radius: 8px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header e Dashboard */
+header {
+    background-color: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+header h1 {
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #1d4ed8 100%);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    color: white;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.btn-export {
+    background-color: var(--color-success);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: absolute;
+    top: 30px;
+    right: 30px;
+}
+
+.btn-export:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Formulário */
+.form-section {
+    background-color: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+}
+
+.form-section h2 {
+    color: var(--color-text);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background-color: #475569;
+}
+
+/* Filtros */
+.filters-section {
+    background-color: var(--color-surface);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 2px solid #e2e8f0;
+    background-color: white;
+    color: var(--color-text);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.priority-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.priority-filters label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.priority-filters select {
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    background-color: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.priority-filters select:hover {
+    border-color: var(--color-primary);
+}
+
+.sort-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-controls label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.sort-controls select {
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    background-color: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sort-controls select:hover {
+    border-color: var(--color-primary);
+}
+
+/* Cards de Chamados */
+.tickets-section {
+    background-color: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.tickets-section h2 {
+    color: var(--color-text);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.tickets-container {
+    display: grid;
+    gap: 20px;
+}
+
+.ticket-card {
+    background-color: var(--color-surface);
+    border: 3px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    transition: var(--transition);
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ticket-card.status-pendente {
+    border-color: var(--color-warning);
+    background: linear-gradient(to right, rgba(245, 158, 11, 0.05), transparent);
+}
+
+.ticket-card.status-em-progresso {
+    border-color: var(--color-primary);
+    background: linear-gradient(to right, rgba(37, 99, 235, 0.05), transparent);
+}
+
+.ticket-card.status-concluido {
+    border-color: var(--color-success);
+    background: linear-gradient(to right, rgba(34, 197, 94, 0.05), transparent);
+}
+
+.ticket-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.ticket-info {
+    flex: 1;
+}
+
+.ticket-id {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-bottom: 5px;
+}
+
+.ticket-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.ticket-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    flex-wrap: wrap;
+}
+
+.ticket-priority {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ticket-priority.alta {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger);
+}
+
+.ticket-priority.media {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--color-warning);
+}
+
+.ticket-priority.baixa {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: var(--color-success);
+}
+
+.ticket-status-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.ticket-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ticket-status.pendente {
+    background-color: var(--color-warning);
+    color: white;
+}
+
+.ticket-status.em-progresso {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.ticket-status.concluido {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.ticket-body {
+    margin-bottom: 15px;
+}
+
+.ticket-description {
+    color: var(--color-text);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.ticket-solicitante {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+.ticket-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ticket-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-progress {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-progress:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-complete {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.btn-complete:hover {
+    background-color: #16a34a;
+}
+
+.btn-delete {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626;
+}
+
+.btn-edit {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #475569;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: var(--color-text-light);
+    font-size: 1.125rem;
+}
+
+/* Animações Adicionais */
+.ticket-card.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.ticket-card.fade-in {
+    opacity: 0;
+    transform: translateX(20px);
+    animation: slideIn 0.3s ease forwards;
+}
+
+.ticket-card.status-concluido {
+    animation: celebrate 0.6s ease;
+}
+
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.ticket-card.deleting {
+    animation: deleteCard 0.3s ease forwards;
+}
+
+@keyframes deleteCard {
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+        height: 0;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* Validação de Formulário */
+.form-group input.valid,
+.form-group textarea.valid {
+    border-color: var(--color-success);
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: var(--color-danger);
+}
+
+/* Loading State */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button.loading {
+    position: relative;
+    color: transparent;
+}
+
+button.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Feedback Messages */
+.feedback-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    animation: slideInRight 0.3s ease;
+}
+
+.feedback-message.success {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.feedback-message.error {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Design Responsivo */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .btn-export {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section,
+    .filters-section,
+    .tickets-section {
+        padding: 20px;
+    }
+
+    .filter-buttons {
+        flex-direction: column;
+    }
+
+    .filter-btn {
+        width: 100%;
+    }
+
+    .priority-filters,
+    .sort-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .priority-filters select,
+    .sort-controls select {
+        width: 100%;
+    }
+
+    .ticket-header {
+        flex-direction: column;
+    }
+
+    .ticket-status-info {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .ticket-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ticket-actions {
+        flex-direction: column;
+    }
+
+    .ticket-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .form-section h2,
+    .tickets-section h2 {
+        font-size: 1.25rem;
+    }
+
+    .ticket-title {
+        font-size: 1.1rem;
+    }
+}
