@@ -421,6 +421,46 @@ elementos.cancelEditBtn.addEventListener('click', function() {
     this.style.display = 'none';
 });
 
+// Função para exportar chamados para CSV
+function exportarCSV() {
+    if (chamados.length === 0) {
+        mostrarFeedback('Não há chamados para exportar.', 'error');
+        return;
+    }
+
+    // Cabeçalho CSV
+    const cabecalho = ['ID', 'Título', 'Descrição', 'Solicitante', 'Prioridade', 'Status', 'Data Criação', 'Data Conclusão'];
+
+    // Linhas de dados
+    const linhas = chamados.map(chamado => [
+        chamado.id,
+        `"${chamado.titulo.replace(/"/g, '""')}"`,
+        `"${chamado.descricao.replace(/"/g, '""')}"`,
+        `"${chamado.solicitante.replace(/"/g, '""')}"`,
+        chamado.prioridade,
+        formatarStatus(chamado.status),
+        new Date(chamado.dataCriacao).toLocaleString('pt-BR'),
+        chamado.dataConclusao ? new Date(chamado.dataConclusao).toLocaleString('pt-BR') : 'N/A'
+    ]);
+
+    // Combinar cabeçalho e dados
+    const csv = [cabecalho.join(','), ...linhas.map(linha => linha.join(','))].join('\n');
+
+    // Criar blob e download
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `easydesk_chamados_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+
+    mostrarFeedback('Arquivo CSV exportado com sucesso!', 'success');
+}
+
+// Event listener para exportação
+elementos.exportBtn.addEventListener('click', exportarCSV);
+
 // Função para configurar filtros
 function configurarFiltros() {
     // Filtros de status
@@ -469,5 +509,5 @@ document.addEventListener('DOMContentLoaded', function() {
     atualizarDashboard();
     renderizarChamados();
     configurarFiltros();
-    console.log('EasyDesk inicializado - Task 4.2 completa');
+    console.log('EasyDesk inicializado - Task 4.3 completa');
 });
