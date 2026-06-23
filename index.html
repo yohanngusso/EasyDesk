@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyDesk - Sistema de Help Desk</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EasyDesk - Sistema de Help Desk</h1>
+            <div class="dashboard">
+                <div class="stat-card">
+                    <span class="stat-label">Total</span>
+                    <span class="stat-value" id="totalTickets">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pendentes</span>
+                    <span class="stat-value" id="pendingTickets">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Concluídos Hoje</span>
+                    <span class="stat-value" id="completedToday">0</span>
+                </div>
+            </div>
+            <button id="exportBtn" class="btn-export">Exportar CSV</button>
+        </header>
+
+        <section class="form-section">
+            <h2>Novo Chamado</h2>
+            <form id="ticketForm">
+                <div class="form-group">
+                    <label for="solicitante">Nome do Solicitante:</label>
+                    <input type="text" id="solicitante" name="solicitante" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="titulo">Título do Problema:</label>
+                    <input type="text" id="titulo" name="titulo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição Detalhada:</label>
+                    <textarea id="descricao" name="descricao" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="prioridade">Prioridade:</label>
+                    <select id="prioridade" name="prioridade">
+                        <option value="baixa">Baixa</option>
+                        <option value="media" selected>Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Registrar Chamado</button>
+                <button type="button" id="cancelEdit" class="btn-secondary" style="display: none;">Cancelar Edição</button>
+            </form>
+        </section>
+
+        <section class="filters-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Pesquisar chamados...">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="pendente">Pendentes</button>
+                <button class="filter-btn" data-filter="em-progresso">Em Progresso</button>
+                <button class="filter-btn" data-filter="concluido">Concluídos</button>
+            </div>
+
+            <div class="priority-filters">
+                <label for="priorityFilter">Prioridade:</label>
+                <select id="priorityFilter">
+                    <option value="todas">Todas</option>
+                    <option value="alta">Alta</option>
+                    <option value="media">Média</option>
+                    <option value="baixa">Baixa</option>
+                </select>
+            </div>
+
+            <div class="sort-controls">
+                <label for="sortBy">Ordenar por:</label>
+                <select id="sortBy">
+                    <option value="recentes">Mais Recentes</option>
+                    <option value="antigos">Mais Antigos</option>
+                    <option value="prioridade">Prioridade (Alta → Baixa)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="tickets-section">
+            <h2>Chamados</h2>
+            <div id="ticketsContainer" class="tickets-container"></div>
+            <div id="noResults" class="no-results" style="display: none;">
+                Nenhum chamado encontrado.
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
