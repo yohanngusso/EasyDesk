@@ -428,14 +428,15 @@ function exportarCSV() {
         return;
     }
 
-    // Cabeçalho CSV
+    // Cabeçalho CSV com BOM para Excel reconhecer caracteres especiais
+    const BOM = '﻿';
     const cabecalho = ['ID', 'Título', 'Descrição', 'Solicitante', 'Prioridade', 'Status', 'Data Criação', 'Data Conclusão'];
 
     // Linhas de dados
     const linhas = chamados.map(chamado => [
         chamado.id,
         `"${chamado.titulo.replace(/"/g, '""')}"`,
-        `"${chamado.descricao.replace(/"/g, '""')}"`,
+        `"${chamado.descricao.replace(/"/g, '""').replace(/\n/g, ' ')}"`, // Substituir quebras de linha
         `"${chamado.solicitante.replace(/"/g, '""')}"`,
         chamado.prioridade,
         formatarStatus(chamado.status),
@@ -443,11 +444,11 @@ function exportarCSV() {
         chamado.dataConclusao ? new Date(chamado.dataConclusao).toLocaleString('pt-BR') : 'N/A'
     ]);
 
-    // Combinar cabeçalho e dados
-    const csv = [cabecalho.join(','), ...linhas.map(linha => linha.join(','))].join('\n');
+    // Combinar cabeçalho e dados usando ponto-e-vírgula (padrão Excel brasileiro)
+    const csv = [cabecalho.join(';'), ...linhas.map(linha => linha.join(';'))].join('\n');
 
-    // Criar blob e download
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    // Criar blob com BOM para Excel
+    const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -472,6 +473,8 @@ function configurarFiltros() {
             this.classList.add('active');
 
             filtroAtual = this.dataset.filter;
+            console.log('Filtro atual:', filtroAtual); // Debug
+            console.log('Status dos chamados:', chamados.map(c => ({id: c.id, status: c.status}))); // Debug
             renderizarChamados();
         });
     });
@@ -509,5 +512,5 @@ document.addEventListener('DOMContentLoaded', function() {
     atualizarDashboard();
     renderizarChamados();
     configurarFiltros();
-    console.log('EasyDesk inicializado - Task 4.3 completa');
+    console.log('EasyDesk inicializado');
 });
