@@ -28,6 +28,8 @@ const elementos = {
     titulo: document.getElementById('titulo'),
     descricao: document.getElementById('descricao'),
     prioridade: document.getElementById('prioridade'),
+    statusEdit: document.getElementById('statusEdit'),
+    statusGroup: document.getElementById('statusGroup'),
     container: document.getElementById('ticketsContainer'),
     buscaInput: document.getElementById('searchInput'),
     filtroBtns: document.querySelectorAll('.filter-btn'),
@@ -114,9 +116,16 @@ function editarChamado(id) {
     elementos.titulo.value = chamado.titulo;
     elementos.descricao.value = chamado.descricao;
     elementos.prioridade.value = chamado.prioridade;
+    elementos.statusEdit.value = chamado.status;
+
+    // Mostrar campo de status durante edição
+    elementos.statusGroup.style.display = 'block';
 
     // Alterar comportamento do formulário para edição
     elementos.formulario.dataset.editId = id;
+
+    // Armazenar ID do chamado sendo editado
+    elementos.formulario.dataset.editingTicketId = id;
 
     // Mudar texto do botão
     const submitBtn = elementos.formulario.querySelector('button[type="submit"]');
@@ -244,10 +253,23 @@ elementos.formulario.addEventListener('submit', function(e) {
         const chamado = chamados.find(c => c.id === id);
 
         if (chamado) {
+            const novoStatus = elementos.statusEdit.value;
+            const statusAntigo = chamado.status;
+
             chamado.solicitante = solicitante;
             chamado.titulo = titulo;
             chamado.descricao = descricao;
             chamado.prioridade = elementos.prioridade.value;
+            chamado.status = novoStatus;
+
+            // Se mudou para concluído e não tinha data de conclusão
+            if (novoStatus === STATUS.CONCLUIDO && statusAntigo !== STATUS.CONCLUIDO) {
+                chamado.dataConclusao = new Date().toISOString();
+            }
+            // Se mudou de concluído para outro status, remover data de conclusão
+            else if (novoStatus !== STATUS.CONCLUIDO && statusAntigo === STATUS.CONCLUIDO) {
+                chamado.dataConclusao = null;
+            }
 
             salvarChamados();
             atualizarDashboard();
@@ -256,7 +278,9 @@ elementos.formulario.addEventListener('submit', function(e) {
             // Resetar formulário
             elementos.formulario.reset();
             elementos.prioridade.value = PRIORIDADE.MEDIA;
+            elementos.statusGroup.style.display = 'none';
             delete elementos.formulario.dataset.editId;
+            delete elementos.formulario.dataset.editingTicketId;
 
             const submitBtn = elementos.formulario.querySelector('button[type="submit"]');
             submitBtn.textContent = 'Registrar Chamado';
@@ -292,10 +316,16 @@ function renderizarChamados() {
 
     if (chamadosFiltrados.length === 0) {
         elementos.noResults.style.display = 'block';
+        elementos.container.style.display = 'none';
         return;
     }
 
     elementos.noResults.style.display = 'none';
+    elementos.container.style.display = 'grid';
+
+    // Forçar visibilidade
+    elementos.container.style.visibility = 'visible';
+    elementos.container.style.opacity = '1';
 
     chamadosFiltrados.forEach(chamado => {
         const card = criarCardChamado(chamado);
@@ -399,6 +429,11 @@ elementos.container.addEventListener('click', function(e) {
             break;
         case 'excluir':
             if (confirm('Tem certeza que deseja excluir este chamado?')) {
+                // Se estava editando este chamado, cancelar edição
+                const editingId = elementos.formulario.dataset.editingTicketId;
+                if (editingId && parseInt(editingId) === id) {
+                    elementos.cancelEditBtn.click();
+                }
                 excluirChamado(id);
                 mostrarFeedback('Chamado excluído com sucesso!', 'success');
             }
@@ -413,7 +448,9 @@ elementos.container.addEventListener('click', function(e) {
 elementos.cancelEditBtn.addEventListener('click', function() {
     elementos.formulario.reset();
     elementos.prioridade.value = PRIORIDADE.MEDIA;
+    elementos.statusGroup.style.display = 'none';
     delete elementos.formulario.dataset.editId;
+    delete elementos.formulario.dataset.editingTicketId;
 
     const submitBtn = elementos.formulario.querySelector('button[type="submit"]');
     submitBtn.textContent = 'Registrar Chamado';
@@ -473,8 +510,6 @@ function configurarFiltros() {
             this.classList.add('active');
 
             filtroAtual = this.dataset.filter;
-            console.log('Filtro atual:', filtroAtual); // Debug
-            console.log('Status dos chamados:', chamados.map(c => ({id: c.id, status: c.status}))); // Debug
             renderizarChamados();
         });
     });
