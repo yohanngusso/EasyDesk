@@ -365,6 +365,14 @@ function configurarFiltros() {
     // Barra de busca
     elementos.buscaInput.addEventListener('input', function() {
         termoBusca = this.value.toLowerCase();
+
+        // Visual feedback
+        if (termoBusca.length > 0) {
+            this.style.borderColor = 'var(--color-primary)';
+        } else {
+            this.style.borderColor = '#e2e8f0';
+        }
+
         renderizarChamados();
     });
 }
@@ -375,5 +383,5 @@ document.addEventListener('DOMContentLoaded', function() {
     atualizarDashboard();
     renderizarChamados();
     configurarFiltros();
-    console.log('EasyDesk inicializado - Task 3.1 completa');
+    console.log('EasyDesk inicializado - Task 3.2 completa');
 });
