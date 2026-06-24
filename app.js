@@ -234,7 +234,8 @@ function renderizarChamados() {
     const container = elementos.container;
     container.innerHTML = '';
 
-    const chamadosFiltrados = obterChamadosFiltrados();
+    let chamadosFiltrados = obterChamadosFiltrados();
+    chamadosFiltrados = ordenarChamados(chamadosFiltrados);
 
     if (chamadosFiltrados.length === 0) {
         elementos.noResults.style.display = 'block';
@@ -243,10 +244,7 @@ function renderizarChamados() {
 
     elementos.noResults.style.display = 'none';
 
-    // Ordenar por data (mais recentes primeiro)
-    const chamadosOrdenados = chamadosFiltrados.sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
-
-    chamadosOrdenados.forEach(chamado => {
+    chamadosFiltrados.forEach(chamado => {
         const card = criarCardChamado(chamado);
         container.appendChild(card);
     });
@@ -269,6 +267,23 @@ function obterChamadosFiltrados() {
 
         return passouFiltroStatus && passouFiltroPrioridade && passouFiltroBusca;
     });
+}
+
+// Função para ordenar chamados
+function ordenarChamados(chamados) {
+    const ordenados = [...chamados];
+
+    switch(ordenacaoAtual) {
+        case 'recentes':
+            return ordenados.sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
+        case 'antigos':
+            return ordenados.sort((a, b) => new Date(a.dataCriacao) - new Date(b.dataCriacao));
+        case 'prioridade':
+            const prioridadeValor = { 'alta': 3, 'media': 2, 'baixa': 1 };
+            return ordenados.sort((a, b) => prioridadeValor[b.prioridade] - prioridadeValor[a.prioridade]);
+        default:
+            return ordenados;
+    }
 }
 
 // Função para criar card HTML de chamado
@@ -375,6 +390,12 @@ function configurarFiltros() {
 
         renderizarChamados();
     });
+
+    // Ordenação
+    elementos.sortBy.addEventListener('change', function() {
+        ordenacaoAtual = this.value;
+        renderizarChamados();
+    });
 }
 
 // Inicialização
@@ -383,5 +404,5 @@ document.addEventListener('DOMContentLoaded', function() {
     atualizarDashboard();
     renderizarChamados();
     configurarFiltros();
-    console.log('EasyDesk inicializado - Task 3.2 completa');
+    console.log('EasyDesk inicializado - Task 3.3 completa - Marco 3 concluído');
 });
