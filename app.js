@@ -90,6 +90,20 @@ function concluirChamado(id) {
     atualizarStatus(id, STATUS.CONCLUIDO);
 }
 
+// Função para excluir chamado
+function excluirChamado(id) {
+    const indice = chamados.findIndex(c => c.id === id);
+    if (indice === -1) return;
+
+    // Remover do array
+    chamados.splice(indice, 1);
+
+    // Atualizar storage e interface
+    salvarChamados();
+    atualizarDashboard();
+    renderizarChamados();
+}
+
 // Função para salvar chamados no LocalStorage
 function salvarChamados() {
     try {
@@ -311,5 +325,5 @@ document.addEventListener('DOMContentLoaded', function() {
     carregarChamados();
     atualizarDashboard();
     renderizarChamados();
-    console.log('EasyDesk inicializado - Task 2.1 completa');
+    console.log('EasyDesk inicializado - Task 2.2 completa');
 });
