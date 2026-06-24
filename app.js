@@ -104,6 +104,31 @@ function excluirChamado(id) {
     renderizarChamados();
 }
 
+// Função para editar chamado
+function editarChamado(id) {
+    const chamado = chamados.find(c => c.id === id);
+    if (!chamado) return;
+
+    // Preencher formulário com dados existentes
+    elementos.solicitante.value = chamado.solicitante;
+    elementos.titulo.value = chamado.titulo;
+    elementos.descricao.value = chamado.descricao;
+    elementos.prioridade.value = chamado.prioridade;
+
+    // Alterar comportamento do formulário para edição
+    elementos.formulario.dataset.editId = id;
+
+    // Mudar texto do botão
+    const submitBtn = elementos.formulario.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Atualizar Chamado';
+
+    // Mostrar botão cancelar
+    elementos.cancelEditBtn.style.display = 'inline-block';
+
+    // Scroll até o formulário
+    elementos.formulario.scrollIntoView({ behavior: 'smooth' });
+}
+
 // Função para salvar chamados no LocalStorage
 function salvarChamados() {
     try {
@@ -201,6 +226,8 @@ elementos.solicitante.addEventListener('input', function() {
 elementos.formulario.addEventListener('submit', function(e) {
     e.preventDefault();
 
+    const editId = elementos.formulario.dataset.editId;
+
     // Validação básica
     const titulo = elementos.titulo.value.trim();
     const descricao = elementos.descricao.value.trim();
@@ -211,22 +238,48 @@ elementos.formulario.addEventListener('submit', function(e) {
         return;
     }
 
-    // Criar novo chamado
-    const dados = {
-        solicitante: solicitante,
-        titulo: titulo,
-        descricao: descricao,
-        prioridade: elementos.prioridade.value
-    };
+    if (editId) {
+        // Modo edição
+        const id = parseInt(editId);
+        const chamado = chamados.find(c => c.id === id);
 
-    criarChamado(dados);
+        if (chamado) {
+            chamado.solicitante = solicitante;
+            chamado.titulo = titulo;
+            chamado.descricao = descricao;
+            chamado.prioridade = elementos.prioridade.value;
 
-    // Limpar formulário
-    elementos.formulario.reset();
-    elementos.prioridade.value = PRIORIDADE.MEDIA;
+            salvarChamados();
+            atualizarDashboard();
+            renderizarChamados();
 
-    // Feedback visual
-    mostrarFeedback('Chamado registrado com sucesso!', 'success');
+            // Resetar formulário
+            elementos.formulario.reset();
+            elementos.prioridade.value = PRIORIDADE.MEDIA;
+            delete elementos.formulario.dataset.editId;
+
+            const submitBtn = elementos.formulario.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Registrar Chamado';
+            elementos.cancelEditBtn.style.display = 'none';
+
+            mostrarFeedback('Chamado atualizado com sucesso!', 'success');
+        }
+    } else {
+        // Modo criação
+        const dados = {
+            solicitante: solicitante,
+            titulo: titulo,
+            descricao: descricao,
+            prioridade: elementos.prioridade.value
+        };
+
+        criarChamado(dados);
+
+        elementos.formulario.reset();
+        elementos.prioridade.value = PRIORIDADE.MEDIA;
+
+        mostrarFeedback('Chamado registrado com sucesso!', 'success');
+    }
 });
 
 // Função principal de renderização
@@ -356,6 +409,18 @@ elementos.container.addEventListener('click', function(e) {
     }
 });
 
+// Botão cancelar edição
+elementos.cancelEditBtn.addEventListener('click', function() {
+    elementos.formulario.reset();
+    elementos.prioridade.value = PRIORIDADE.MEDIA;
+    delete elementos.formulario.dataset.editId;
+
+    const submitBtn = elementos.formulario.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Registrar Chamado';
+
+    this.style.display = 'none';
+});
+
 // Função para configurar filtros
 function configurarFiltros() {
     // Filtros de status
@@ -404,5 +469,5 @@ document.addEventListener('DOMContentLoaded', function() {
     atualizarDashboard();
     renderizarChamados();
     configurarFiltros();
-    console.log('EasyDesk inicializado - Task 3.3 completa - Marco 3 concluído');
+    console.log('EasyDesk inicializado - Task 4.2 completa');
 });
