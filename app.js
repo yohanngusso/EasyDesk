@@ -189,15 +189,71 @@ elementos.formulario.addEventListener('submit', function(e) {
     mostrarFeedback('Chamado registrado com sucesso!', 'success');
 });
 
-// Funções placeholder para as próximas tarefas
+// Função principal de renderização
 function renderizarChamados() {
-    // Será implementado na Task 1.4
-    console.log('renderizarChamados será implementado na Task 1.4');
+    const container = elementos.container;
+    container.innerHTML = '';
+
+    if (chamados.length === 0) {
+        elementos.noResults.style.display = 'block';
+        return;
+    }
+
+    elementos.noResults.style.display = 'none';
+
+    // Ordenar por data (mais recentes primeiro)
+    const chamadosOrdenados = [...chamados].sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
+
+    chamadosOrdenados.forEach(chamado => {
+        const card = criarCardChamado(chamado);
+        container.appendChild(card);
+    });
+}
+
+// Função para criar card HTML de chamado
+function criarCardChamado(chamado) {
+    const card = document.createElement('div');
+    card.className = `ticket-card status-${chamado.status}`;
+    card.dataset.id = chamado.id;
+
+    const dataFormatada = new Date(chamado.dataCriacao).toLocaleString('pt-BR');
+
+    card.innerHTML = `
+        <div class="ticket-header">
+            <div class="ticket-info">
+                <div class="ticket-id">#${chamado.id}</div>
+                <h3 class="ticket-title">${escapeHtml(chamado.titulo)}</h3>
+                <div class="ticket-meta">
+                    <span>Solicitante: ${escapeHtml(chamado.solicitante)}</span>
+                    <span>Data: ${dataFormatada}</span>
+                </div>
+            </div>
+            <div class="ticket-status-info">
+                <span class="ticket-priority ${chamado.prioridade}">${chamado.prioridade}</span>
+                <span class="ticket-status ${chamado.status}">${formatarStatus(chamado.status)}</span>
+            </div>
+        </div>
+        <div class="ticket-body">
+            <p class="ticket-description">${escapeHtml(chamado.descricao)}</p>
+            <p class="ticket-solicitante">Solicitante: ${escapeHtml(chamado.solicitante)}</p>
+        </div>
+        <div class="ticket-actions">
+            ${chamado.status !== STATUS.EM_PROGRESSO && chamado.status !== STATUS.CONCLUIDO ?
+                '<button class="btn-progress" data-action="progresso">Em Progresso</button>' : ''}
+            ${chamado.status !== STATUS.CONCLUIDO ?
+                '<button class="btn-complete" data-action="concluir">Concluir</button>' : ''}
+            <button class="btn-edit" data-action="editar">Editar</button>
+            <button class="btn-delete" data-action="excluir">Excluir</button>
+        </div>
+    `;
+
+    return card;
 }
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', function() {
     carregarChamados();
     atualizarDashboard();
-    console.log('EasyDesk inicializado - Task 1.3 completa');
+    renderizarChamados();
+    console.log('EasyDesk inicializado - Task 1.4 completa');
 });
