@@ -234,7 +234,9 @@ function renderizarChamados() {
     const container = elementos.container;
     container.innerHTML = '';
 
-    if (chamados.length === 0) {
+    const chamadosFiltrados = obterChamadosFiltrados();
+
+    if (chamadosFiltrados.length === 0) {
         elementos.noResults.style.display = 'block';
         return;
     }
@@ -242,11 +244,30 @@ function renderizarChamados() {
     elementos.noResults.style.display = 'none';
 
     // Ordenar por data (mais recentes primeiro)
-    const chamadosOrdenados = [...chamados].sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
+    const chamadosOrdenados = chamadosFiltrados.sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
 
     chamadosOrdenados.forEach(chamado => {
         const card = criarCardChamado(chamado);
         container.appendChild(card);
+    });
+}
+
+// Função para obter chamados filtrados
+function obterChamadosFiltrados() {
+    return chamados.filter(chamado => {
+        // Filtro por status
+        const passouFiltroStatus = filtroAtual === 'todos' || chamado.status === filtroAtual;
+
+        // Filtro por prioridade
+        const passouFiltroPrioridade = filtroPrioridade === 'todas' || chamado.prioridade === filtroPrioridade;
+
+        // Filtro por busca
+        const passouFiltroBusca = termoBusca === '' ||
+            chamado.titulo.toLowerCase().includes(termoBusca) ||
+            chamado.descricao.toLowerCase().includes(termoBusca) ||
+            chamado.solicitante.toLowerCase().includes(termoBusca);
+
+        return passouFiltroStatus && passouFiltroPrioridade && passouFiltroBusca;
     });
 }
 
@@ -320,10 +341,39 @@ elementos.container.addEventListener('click', function(e) {
     }
 });
 
+// Função para configurar filtros
+function configurarFiltros() {
+    // Filtros de status
+    elementos.filtroBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remover classe active de todos
+            elementos.filtroBtns.forEach(b => b.classList.remove('active'));
+            // Adicionar classe active ao clicado
+            this.classList.add('active');
+
+            filtroAtual = this.dataset.filter;
+            renderizarChamados();
+        });
+    });
+
+    // Filtro de prioridade
+    elementos.filtroPrioridade.addEventListener('change', function() {
+        filtroPrioridade = this.value;
+        renderizarChamados();
+    });
+
+    // Barra de busca
+    elementos.buscaInput.addEventListener('input', function() {
+        termoBusca = this.value.toLowerCase();
+        renderizarChamados();
+    });
+}
+
 // Inicialização
 document.addEventListener('DOMContentLoaded', function() {
     carregarChamados();
     atualizarDashboard();
     renderizarChamados();
-    console.log('EasyDesk inicializado - Task 2.2 completa');
+    configurarFiltros();
+    console.log('EasyDesk inicializado - Task 3.1 completa');
 });
