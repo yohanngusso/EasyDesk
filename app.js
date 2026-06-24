@@ -64,6 +64,32 @@ function criarChamado(dados) {
     return novoChamado;
 }
 
+// Função para atualizar status do chamado
+function atualizarStatus(id, novoStatus) {
+    const chamado = chamados.find(c => c.id === id);
+    if (!chamado) return;
+
+    chamado.status = novoStatus;
+
+    if (novoStatus === STATUS.CONCLUIDO && !chamado.dataConclusao) {
+        chamado.dataConclusao = new Date().toISOString();
+    }
+
+    salvarChamados();
+    atualizarDashboard();
+    renderizarChamados();
+}
+
+// Função para mover para em progresso
+function moverParaProgresso(id) {
+    atualizarStatus(id, STATUS.EM_PROGRESSO);
+}
+
+// Função para concluir chamado
+function concluirChamado(id) {
+    atualizarStatus(id, STATUS.CONCLUIDO);
+}
+
 // Função para salvar chamados no LocalStorage
 function salvarChamados() {
     try {
@@ -250,10 +276,40 @@ function criarCardChamado(chamado) {
     return card;
 }
 
+// Event delegation para botões de ação
+elementos.container.addEventListener('click', function(e) {
+    const botao = e.target.closest('button');
+    if (!botao) return;
+
+    const action = botao.dataset.action;
+    const card = botao.closest('.ticket-card');
+    const id = parseInt(card.dataset.id);
+
+    switch(action) {
+        case 'progresso':
+            moverParaProgresso(id);
+            mostrarFeedback('Chamado movido para Em Progresso', 'success');
+            break;
+        case 'concluir':
+            concluirChamado(id);
+            mostrarFeedback('Chamado concluído com sucesso!', 'success');
+            break;
+        case 'excluir':
+            if (confirm('Tem certeza que deseja excluir este chamado?')) {
+                excluirChamado(id);
+                mostrarFeedback('Chamado excluído com sucesso!', 'success');
+            }
+            break;
+        case 'editar':
+            editarChamado(id);
+            break;
+    }
+});
+
 // Inicialização
 document.addEventListener('DOMContentLoaded', function() {
     carregarChamados();
     atualizarDashboard();
     renderizarChamados();
-    console.log('EasyDesk inicializado - Task 1.4 completa');
+    console.log('EasyDesk inicializado - Task 2.1 completa');
 });
