@@ -42,8 +42,46 @@ const elementos = {
     completedToday: document.getElementById('completedToday'),
     // Botões
     exportBtn: document.getElementById('exportBtn'),
-    cancelEditBtn: document.getElementById('cancelEdit')
+    cancelEditBtn: document.getElementById('cancelEdit'),
+    themeToggle: document.getElementById('themeToggle')
 };
+
+// Chave do LocalStorage para o tema
+const THEME_KEY = 'easydesk_tema';
+
+// Função para aplicar o tema (claro/escuro)
+function aplicarTema(tema) {
+    document.documentElement.setAttribute('data-theme', tema);
+    try {
+        localStorage.setItem(THEME_KEY, tema);
+    } catch (error) {
+        console.error('Erro ao salvar tema:', error);
+    }
+}
+
+// Função para carregar o tema salvo ou seguir a preferência do sistema
+function carregarTema() {
+    let tema = null;
+
+    try {
+        tema = localStorage.getItem(THEME_KEY);
+    } catch (error) {
+        console.error('Erro ao carregar tema:', error);
+    }
+
+    if (!tema) {
+        const prefereEscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        tema = prefereEscuro ? 'dark' : 'light';
+    }
+
+    aplicarTema(tema);
+}
+
+// Alternar tema pelo botão do cabeçalho
+elementos.themeToggle.addEventListener('click', function() {
+    const temaAtual = document.documentElement.getAttribute('data-theme');
+    aplicarTema(temaAtual === 'dark' ? 'light' : 'dark');
+});
 
 // Função para criar novo chamado
 function criarChamado(dados) {
@@ -528,7 +566,7 @@ function configurarFiltros() {
         if (termoBusca.length > 0) {
             this.style.borderColor = 'var(--color-primary)';
         } else {
-            this.style.borderColor = '#e2e8f0';
+            this.style.borderColor = '';
         }
 
         renderizarChamados();
@@ -540,6 +578,9 @@ function configurarFiltros() {
         renderizarChamados();
     });
 }
+
+// Aplicar tema o quanto antes para evitar "piscada" de cor
+carregarTema();
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', function() {
